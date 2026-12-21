@@ -1,6 +1,6 @@
 # SeMLI-RAG: Semantics-Guided Multimodal Late Interaction for Retrieval-Augmented Radiology Report Generation
 
-Official code for the EMNLP 2026 paper *SeMLI-RAG*. SeMLI-RAG retrieves similar cases with a semantics-guided late-interaction retriever and conditions an LLM-based report generator on them.
+Official code for the EMNLP 2026 paper [*SeMLI-RAG*](https://aclanthology.org/2026.emnlp-main.2379/). SeMLI-RAG retrieves similar cases with a semantics-guided late-interaction retriever and conditions an LLM-based report generator on them.
 
 ![framework](images/framework.png)
 
@@ -55,6 +55,37 @@ The scripts report BLEU, METEOR, ROUGE-L and CIDEr. Other metrics are computed s
 
 - **BERTScore, BLEURT and MedCAT (Concept F1):** see [clef-caption-evaluation-2026](https://github.com/taubsity/clef-caption-evaluation-2026).
 - **Clinical efficacy (MIMIC-CXR only):** label the generated and reference reports with the official [CheXbert](https://github.com/stanfordmlgroup/CheXbert) labeler (14 observations), then compute Micro-F1 and Macro-F1 between the two label sets.
+
+## Citation
+
+```bibtex
+@inproceedings{he-etal-2026-semli,
+    title = "{S}e{MLI}-{RAG}: Semantics-Guided Multimodal Late Interaction for Retrieval-Augmented Radiology Report Generation",
+    author = {He, Jiawei  and
+      Feng, Weibo  and
+      Ferdowsi, Sohrab  and
+      Yazdani, Anthony  and
+      Zhang, Boya  and
+      {\c{C}}inar-Kora{\c{s}}, Osman Alperen  and
+      Khattab, Sameh  and
+      Corbeil, Jean-Philippe  and
+      M{\"u}ller, Henning  and
+      Teodoro, Douglas},
+    editor = "Lee, Hung-Yi  and
+      Dev, Sunipa  and
+      Li, Junyi Jessy  and
+      Elliott, Desmond",
+    booktitle = "Proceedings of the 2026 Conference on Empirical Methods in Natural Language Processing",
+    month = oct,
+    year = "2026",
+    address = "Budapest, Hungary",
+    publisher = "Association for Computational Linguistics",
+    url = "https://aclanthology.org/2026.emnlp-main.2379/",
+    doi = "10.18653/2026.emnlp-main.2379",
+    pages = "54040--54055",
+    ISBN = "979-8-89176-459-0"
+}
+```
 
 ## Acknowledgement
 
