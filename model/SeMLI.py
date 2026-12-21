@@ -171,7 +171,10 @@ class SeMLI(pl.LightningModule):
             # semli_model.pth is shared by all stages, so it may already hold trained weights of the
             # modules this stage is about to train. Drop them so that training starts from a fresh init.
             if not args.test and not args.validate:
-                if args.retrieval_only:
+                if args.retrieval_only and args.continue_train:
+                    reset_modules = []
+                    print("Continue retriever training: keep the retriever weights of the checkpoint")
+                elif args.retrieval_only:
                     reset_modules = ["img_shared_proj", "txt_shared_proj", "weighter_proj", "semantic_anchors"]
                 elif args.RAG_prompt:
                     reset_modules = ["rag_input_proj", "rag_queries", "rag_transformer_layer", "vision_interactor", "img_norm", "txt_norm"]

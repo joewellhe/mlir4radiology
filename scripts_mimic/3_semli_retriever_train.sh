@@ -30,7 +30,14 @@ base_dir="${data_root}/mimic-cxr/files"
 annotation="${data_root}/mimic-cxr/mimic_annotation_all.json"
 version="semli"
 savepath="./save/$dataset/$version"
-delta_file="$savepath/checkpoints/deep_checkpoint_step42310.pth"
+# 0: train the retriever from scratch on the R2GenGPT backbone
+# 1: continue from the retriever trained so far (semli_retriever.pth)
+continue_train=0
+if [ "$continue_train" -eq 1 ]; then
+    delta_file="$savepath/checkpoints/semli_retriever.pth"
+else
+    delta_file="$savepath/checkpoints/deep_checkpoint_step42310.pth"
+fi
 
 
 python -u train.py \
@@ -39,6 +46,7 @@ python -u train.py \
     --annotation ${annotation} \
     --base_dir ${base_dir} \
     --delta_file ${delta_file} \
+    --continue_train ${continue_train} \
     --batch_size 128 \
     --val_batch_size 32 \
     --freeze_vm False \

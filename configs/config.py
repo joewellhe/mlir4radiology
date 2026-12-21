@@ -39,6 +39,8 @@ parser.add_argument('--end_sym', default='</s>', type=str)
 parser.add_argument('--savedmodel_path', type=str, default='save/iu_xray/v1')
 parser.add_argument('--ckpt_file', type=str, default=None, help='the checkpoint file to load')
 parser.add_argument('--delta_file', type=str, default=None, help='the delta file to load')
+parser.add_argument('--continue_train', type=int, default=0, choices=[0, 1],
+                    help="Retriever training only. 1: continue from the retriever weights in --delta_file instead of re-initializing them")
 parser.add_argument('--weights', type=list, default=[0.33, 0.33, 0.33])
 parser.add_argument('--scorer_types', type=list, default=['Bleu_4', 'CIDEr', 'ROUGE_L'])
 

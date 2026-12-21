@@ -48,6 +48,10 @@ def train(args):
     elif args.validate:
         trainer.validate(model, datamodule=dm)
     else:
+        if args.retrieval_only and args.continue_train:
+            # Score the loaded retriever first, so that a later epoch only overwrites the
+            # checkpoint when it is better (checkpoints are saved during fit only).
+            trainer.validate(model, datamodule=dm)
         trainer.fit(model, datamodule=dm)
 
 def main():
