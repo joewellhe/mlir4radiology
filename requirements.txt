@@ -1,0 +1,17 @@
+# Tested with Python 3.10.4 and CUDA 12.
+# The METEOR and PTB tokenizer evaluation code (evalcap/) also needs Java (tested with OpenJDK 17).
+torch==2.6.0
+torchvision==0.21.0
+transformers==4.51.3
+tokenizers==0.21.1
+sentencepiece==0.2.0
+accelerate==1.6.0
+peft==0.15.1
+lightning==2.6.0
+tensorboard==2.20.0
+faiss-gpu-cu12==1.10.0
+numpy==1.26.4
+pandas==2.2.3
+pillow==11.1.0
+tqdm==4.67.1
+psutil==7.0.0

@@ -1,0 +1,14 @@
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Checkpoints, retrieval indexes and results
+save/
+
+# Slurm logs
+logs/
+*.log
+*.err
+
+# Datasets: ./data holds (or links to) iu_xray/, mimic-cxr/ and rocov2/
+/data
